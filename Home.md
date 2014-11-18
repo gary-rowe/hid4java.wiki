@@ -14,4 +14,4 @@ It will allow you to communicate with HID devices across Windows, OS X and Linux
 
 #### Where next?
 
-If you are not familiar with Java or Maven you should read the [Build Guide](https://github.com/gary-rowe/hid4java/wiki/_pages) and explore from there.
+If you are not familiar with Java or Maven you should read the [Build Guide](https://github.com/gary-rowe/hid4java/wiki/How-to-build-the-project) and explore from there.
