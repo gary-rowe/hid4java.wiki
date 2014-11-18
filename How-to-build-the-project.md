@@ -55,7 +55,7 @@ Clone the project repository with the following command:
 ```
 cd <where you want the code>
 git clone https://github.com/gary-rowe/hid4java
-cd multibit-hd
+cd hid4java
 git checkout develop
 ```
 Git will provide a lot of information about what is being downloaded and the progress it is making. The repository can take a bit of time to arrive the first time, but subsequent updates are nearly instant. Many open source projects use the `develop` branch as their day-to-day working branch with `master` being for production releases.
@@ -82,7 +82,7 @@ During installation you'll be asked to install a zillion plugins, make sure you 
 
 After installing fire it up and do the following:
 
-* Use File | Import Project and locate the MultiBit HD pom.xml (it's in the project root on the develop branch). 
+* Use File | Import Project and locate the project pom.xml (it's in the project root on the develop branch). 
 * Work through the various dialogs just accepting whatever Intellij suggests
 * In the bottom right of the screen you'll see the git branch listed ("develop" if you checked it out earlier), you can click to check out another branch
 * Use the drop down list just below the Build/Tools menu items to create a runtime configuration. 
