@@ -1,6 +1,18 @@
 # Introduction
 
-The following are known issues and their solutions or workarounds.
+The following are known issues and their solutions or workarounds. 
+
+You may find some of the following commands useful during your debugging process:
+
+To see a complete list of USB devices attached to your system on Linux:
+Linux:
+```
+lsusb -v
+```
+OS X:
+```
+ioreg -p IOUSB
+```
 
 # General problems
 
@@ -39,12 +51,7 @@ This was a device enumeration bug in early versions of `hid4java`. Use version 0
 
 ## I get a "The parameter is incorrect" when writing
 
-There is a special case on Windows for report ID `0x00` which can cause a misalignment during a hidapi `write()`.
-To compensate for this, hid4java will detect when it is running on Windows with a report ID of `0x00` and simply copy
-the `data` unmodified to the write buffer. In all other cases it will prepend the report ID to the data before submitting
-it to hidapi.
-
-If you're seeing this then it may be that your code is attempting to second guess `hid4java`.
+If you're seeing this then you should update `hid4java` to the latest version.
 
 # Linux
 
@@ -61,9 +68,13 @@ sudo gedit /etc/udev/rules.d/99-myhid.rules
 Make the content of this file as below (using your own discovered hex values for `idProduct` and `idVendor` in lowercase):
 ```
 # My HID device
-ATTRS{idProduct}=="0001", ATTRS{idVendor}=="abcd", MODE="0660", GROUP="plugdev"
+KERNEL=="hidraw*", ATTRS{idVendor}=="1234", ATTRS{idProduct}=="abcd",  MODE="0666", GROUP="plugdev", TAG+="uaccess", TAG+="udev-acl"
 ```
-Save and exit from root, then unplug and replug your device. The rules should take effect immediately. If they're still not running it may that you're not a member of the `plugdev` group. You can fix this as follows (assuming that `plugdev` is not present on your system):
+(The TAG entries are there for compatibility with systemd)
+
+Save and exit from root, then unplug and replug your device. The rules should take effect immediately. 
+
+If they're still not running it may that you're not a member of the `plugdev` group. You can fix this as follows (assuming that `plugdev` is not present on your system):
 ```
 sudo addgroup plugdev
 sudo addgroup yourusername plugdev
@@ -82,7 +93,15 @@ Running on ARM machines you may encounter problems due to a missing library. Thi
 ```
 sudo ln -sf /lib/arm-linux-gnueabihf/libudev.so.1 /lib/arm-linux-gnueabihf/libudev.so.0
 ```
-Thanks to @MaxRoma for that one!
+Thanks to [@MaxRoma](https://github.com/MaxRoma) for that one!
+
+## My device is added then immediately removed on Ubuntu
+
+This appears to be an issue with [`fwupd`](https://superuser.com/questions/1311324/udev-add-hidraw-and-immediately-remove) on Ubuntu 16.0. As the it is fixed in Ubuntu 18.0+ it is probably worth upgrading to that version.
+
+However, if you cannot upgrade then [a workaround is available in issue #97](https://github.com/gary-rowe/hid4java/issues/97#issuecomment-686387370).
+
+Thanks to [@Lavindur](https://github.com/Laivindur) for his investigation.
 
 ## I want to choose between `libusb` and `hidraw` variants on Linux
 
@@ -94,3 +113,4 @@ HidApi.useLibUsbVariant = true
 ``` 
 
 Setting this parameter will enable `libusb` libraries (which have slightly different behaviour) when executing on a Linux platform.
+
