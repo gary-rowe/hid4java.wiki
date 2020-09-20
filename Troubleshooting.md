@@ -45,6 +45,21 @@ You will most likely need to use the lower level [`usb4java`](https://github.com
 
 This is the default behaviour and has been maintained for backward compatibility (`0.6.0` and below). From `0.7.0` onwards the `HidSpecification` allows for a manual start (which was implied but not the actual behaviour) so that any attached devices can announce their presence immediately.
 
+```java
+// Configure to use custom specification
+HidServicesSpecification hidServicesSpecification = new HidServicesSpecification();
+
+// Use manual start feature to get immediate attach events
+hidServicesSpecification.setAutoStart(false);
+
+// Get HID services
+HidServices hidServices = HidManager.getHidServices(hidServicesSpecification);
+hidServices.addHidServicesListener(this);
+
+// Manually start the services to get attachment event
+hidServices.start();
+```
+
 ## My device is getting overloaded with `hid4java` enumeration requests
 
 In order to detect if a device is attached or not `hid4java` must periodically scan the attached devices list and compare them to its internal manifest. By default this is done at a fixed interval of 500ms. However some devices that take time to process data can become overloaded and so need "quiet time" to respond to a write request. To set this use 
@@ -54,6 +69,18 @@ In order to detect if a device is attached or not `hid4java` must periodically s
 * `HidSpecification.pauseInterval` - the time to pause until returning to free running until the next write occurs
 
 By choosing an appropriate configuration from the above settings you should be able to reduce the enumeration load on your device.
+
+```java
+// Configure to use custom specification
+HidServicesSpecification hidServicesSpecification = new HidServicesSpecification();
+
+// Use the fixed interval with pause after write to allow device to process data
+// without being interrupted by enumeration requests 
+// (the default pause of 5000ms is sufficient for device and UX)
+hidServicesSpecification.setScanMode(ScanMode.SCAN_AT_FIXED_INTERVAL_WITH_PAUSE_AFTER_WRITE);
+
+
+```
 
 ## I get a `SIGSEGV (0xb)` when starting up
 
