@@ -41,6 +41,20 @@ Check that the usage page is not `0x06` which is reserved for keyboards and mice
 
 You will most likely need to use the lower level [`usb4java`](https://github.com/usb4java/usb4java) library for this.
 
+## I don't see any attach events on startup
+
+This is the default behaviour and has been maintained for backward compatibility (`0.6.0` and below). From `0.7.0` onwards the `HidSpecification` allows for a manual start (which was implied but not the actual behaviour) so that any attached devices can announce their presence immediately.
+
+## My device is getting overloaded with `hid4java` enumeration requests
+
+In order to detect if a device is attached or not `hid4java` must periodically scan the attached devices list and compare them to its internal manifest. By default this is done at a fixed interval of 500ms. However some devices that take time to process data can become overloaded and so need "quiet time" to respond to a write request. To set this use 
+
+* `HidSpecification.scanMode` - the mode (no scanning, fixed interval, fixed interval with pause after write)
+* `HidSpecification.scanInterval` - the time between enumeration scans when free running
+* `HidSpecification.pauseInterval` - the time to pause until returning to free running until the next write occurs
+
+By choosing an appropriate configuration from the above settings you should be able to reduce the enumeration load on your device.
+
 ## I get a `SIGSEGV (0xb)` when starting up
 
 This shouldn't occur unless you've been changing the code.
