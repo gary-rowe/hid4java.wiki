@@ -102,4 +102,4 @@ After installing fire it up and do the following:
 
 If all goes well you should see a list of devices that are currently attached to the machine.
 
-If you encounter problems then please refer to the Troubleshooting pages.
+If you encounter problems then please refer to the [Troubleshooting](https://github.com/gary-rowe/hid4java/wiki/Troubleshooting) pages.
