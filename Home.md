@@ -26,8 +26,8 @@ agains a range of devices on operating systems that I don't have easy access to.
 
 #### Where next?
 
-* [Introduction](https://github.com/gary-rowe/hid4java/wiki/Introduction) - 
 * [Build Guide](https://github.com/gary-rowe/hid4java/wiki/How-to-build-the-project) - if you're not familiar with Java or Maven
-* [Troubleshooting](https://github.com/gary-rowe/hid4java/wiki/Troubleshooting) - A comprehensive troubleshooting guide
-* [Examples](https://github.com/gary-rowe/hid4java/wiki/Examples) - Using the examples to kickstart your own project
 * [FAQ](https://github.com/gary-rowe/hid4java/wiki/FAQ) - Frequently asked questions
+* [Examples](https://github.com/gary-rowe/hid4java/wiki/Examples) - Using the examples to kickstart your own project
+* [Troubleshooting](https://github.com/gary-rowe/hid4java/wiki/Troubleshooting) - A comprehensive troubleshooting guide
+* [Cross-compilation](https://github.com/gary-rowe/hid4java/wiki/How-to-set-up-cross-compilation-of-hidapi-using-Docker) - Details on the cross-compilation process for `hidapi`
