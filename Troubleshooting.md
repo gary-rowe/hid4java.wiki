@@ -4,11 +4,13 @@ The following are known issues and their solutions or workarounds.
 
 You may find some of the following commands useful during your debugging process:
 
-To see a complete list of USB devices attached to your system on Linux:
+## Enumerate USB devices
+
 Linux:
 ```
 lsusb -v
 ```
+
 OS X:
 ```
 ioreg -p IOUSB
@@ -16,9 +18,21 @@ ioreg -p IOUSB
 
 # General problems
 
-## The `hidapi` library doesn't load
+## The `hidapi` native library doesn't load for my platform
 
-On startup `hid4java` will search the classpath looking for a library that matches the machine OS and architecture (e.g. Windows running on AMD64). It uses the JNA naming conventions to do this and will report the expected path if it fails. You can add your own entry under `src/main/resources` and it should get picked up. Ideally you should [raise an issue](https://github.com/gary-rowe/hid4java/issues) on the `hid4java` repo so that the proper library can be put into the project so that others can avoid this problem.
+On startup `hid4java` will search the classpath looking for a library that matches the machine OS and architecture (e.g. Windows running on AMD64). It uses the JNA naming conventions to do this and will report the expected path if it fails. Supported platforms include:
+
+* `darwin` - OS X 64-bit
+* `linux-aarch64` - Linux ARMv8 64-bit
+* `linux-amd64` - Linux AMD 64-bit
+* `linux-arm` - Linux ARMv7 hard float 32-bit
+* `linux-armel` - Linux ARMv6 EABI 32-bit
+* `linux-x86` - Linux x86 32-bit
+* `linux-x86-64` - Linux x86 64-bit
+* `win32-x86` - Windows 32-bit
+* `win32-x86-64` - Windows 64-bit
+
+You can add your own entry under `src/main/resources` and it should get picked up. Ideally you should [raise an issue](https://github.com/gary-rowe/hid4java/issues) on the `hid4java` repo so that the proper library can be put into the project so that others can avoid this problem.
 
 ## My device doesn't work
 
@@ -101,7 +115,7 @@ This appears to be an issue with [`fwupd`](https://superuser.com/questions/13113
 
 However, if you cannot upgrade then [a workaround is available in issue #97](https://github.com/gary-rowe/hid4java/issues/97#issuecomment-686387370).
 
-Thanks to [@Lavindur](https://github.com/Laivindur) for his investigation.
+Thanks to [@Lavindur](https://github.com/Laivindur) for their investigation.
 
 ## I want to choose between `libusb` and `hidraw` variants on Linux
 
