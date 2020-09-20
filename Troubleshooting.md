@@ -34,6 +34,8 @@ On startup `hid4java` will search the classpath looking for a library that match
 
 You can add your own entry under `src/main/resources` and it should get picked up. Ideally you should [raise an issue](https://github.com/gary-rowe/hid4java/issues) on the `hid4java` repo so that the proper library can be put into the project so that others can avoid this problem.
 
+If you would like to cross-compile `hidapi` for your platform, please refer to these [step-by-step instructions](https://github.com/gary-rowe/hid4java/wiki/How-to-set-up-cross-compilation-of-hidapi-using-Docker).
+
 ## My device doesn't work
 
 Check that the usage page is not `0x06` which is reserved for keyboards and mice. 
