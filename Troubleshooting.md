@@ -4,7 +4,7 @@ The following are known issues and their solutions or workarounds.
 
 You may find some of the following commands useful during your debugging process:
 
-## Enumerate USB devices
+**Enumerate USB devices with device details**
 
 Linux:
 ```
@@ -13,7 +13,7 @@ lsusb -v
 
 OS X:
 ```
-ioreg -p IOUSB
+ioreg -lfxp IOUSB
 ```
 
 # General problems
@@ -122,7 +122,7 @@ Out of the box Ubuntu classifies HID devices as belonging to root. You can overr
 ```
 sudo gedit /etc/udev/rules.d/99-myhid.rules
 ```
-Make the content of this file as below (using your own discovered hex values for `idProduct` and `idVendor` in lowercase):
+Make the content of this file as below (using your own discovered hex values for `idProduct` and `idVendor` in lowercase with no `0x` prefix):
 ```
 # My HID device
 KERNEL=="hidraw*", ATTRS{idVendor}=="1234", ATTRS{idProduct}=="abcd",  MODE="0666", GROUP="plugdev", TAG+="uaccess", TAG+="udev-acl"
