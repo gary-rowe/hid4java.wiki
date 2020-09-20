@@ -1,8 +1,8 @@
-# Troubleshooting
+# Introduction
 
 The following are known issues and their solutions or workarounds.
 
-# General
+# General problems
 
 ## The `hidapi` library doesn't load
 
