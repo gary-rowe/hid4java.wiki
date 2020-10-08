@@ -41,7 +41,7 @@ If you would like to cross-compile `hidapi` for your platform, please refer to t
 Check that the usage page is not `0x06` which is reserved for keyboards and mice. 
 [Windows opens these devices for its exclusive use](https://msdn.microsoft.com/en-us/library/windows/hardware/jj128406%28v=vs.85%29.aspx) and thus `hid4java` cannot establish its own connection to them. 
 
-You will most likely need to use the lower level [`usb4java`](https://github.com/usb4java/usb4java) library for this.
+You will most likely need to use the lower level [`usb4java`](https://github.com/usb4java/usb4java) library for this as it is based on the [`libusb 1.0`](https://libusb.info/) native libraries. For more details on using libusb, particularly on Windows, have a read of [this section of their documentation](https://github.com/libusb/libusb/wiki/Windows#How_to_use_libusb_on_Windows).
 
 ## I don't see any attach events on startup
 
