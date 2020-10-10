@@ -86,12 +86,15 @@ hidServicesSpecification.setScanMode(ScanMode.SCAN_AT_FIXED_INTERVAL_WITH_PAUSE_
 
 ## I get a `SIGSEGV (0xb)` when starting up
 
-This shouldn't occur unless you've been changing the code.
+This type of error is thrown by the Java Virtual Machine when a low level device library causes a problem.
 
-You have probably got the `getFieldOrder` list wrong. Use the field list from Class.getFields() to get a suitable order.
-Another cause is if a `Structure` has not been initialised and is being deferenced, perhaps in a `toString()` method.
+One example of this is when JNA interacts with the `hidapi` native library. If, for example, the `getFieldOrder` list is given in the wrong order then the offsets used to find the exposed functions in the native library are calculated incorrectly and the JVM crashes. (In this case `hid4java` uses the field list from Class.getFields() to ensure the correct order.
 
-There is also the possibility that using the built-in `HidDeviceManager` code can cause problems in some applications.
+Another cause is if a `Structure` has not been initialised and is being dereferenced, perhaps in a `toString()` method.
+
+Outside of the `hid4java` operations, your application may be introducing USB conflicts - perhaps between `hidapi` and `libusb`. One approach is to choose which library will interact with which devices and then ensure that minimal overlap occurs. Perhaps `hid4java` is scanning for devices (for attach/detach events) which could be handled by the other library. You can use `ScanMode.NO_SCAN` to stop those events.
+
+Further information on debugging low level messages from the JVM can be found in [this StackOverflow answer](https://stackoverflow.com/a/36118121/396747).
 
 # Windows
 
