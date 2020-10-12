@@ -18,11 +18,11 @@
 
 ## Which JVM do you support?
 
-The current source and target code levels are for Java 7. 
+The current source and target code levels are for Java 7 and above.
 
 Historically this choice was first made when the library was originally written in 2014. At that time Java 7 was the latest and greatest. However [issue #11](https://github.com/gary-rowe/hid4java/issues/11) requested backporting to Java 6 to allow compatibility with older environments. This involved rewinding the JNA library to an earlier version which worked up until 2020 when I was able to revisit the project and perform various updates to fix bugs. This forced the migration from Java 6 (which had [long since been EOL](https://www.oracle.com/java/technologies/java-se-support-roadmap.html) by Oracle).
 
-While there are many interesting language features in later versions of Java I will resist the urge to upgrade as this library targets low level operations as I understand many in the hardware community are very conservative about upgrading to the new shiny unless absolutely necessary.
+While there are many interesting language features in later versions of Java I will resist the urge to upgrade as this library targets low level operations. Many in the hardware community are very conservative about upgrading to the new shiny unless absolutely necessary.
 
 ## Which platforms do you support?
 
