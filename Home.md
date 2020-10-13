@@ -30,4 +30,5 @@ agains a range of devices on operating systems that I don't have easy access to.
 * [FAQ](https://github.com/gary-rowe/hid4java/wiki/FAQ) - Frequently asked questions
 * [Examples](https://github.com/gary-rowe/hid4java/wiki/Examples) - Using the examples to kickstart your own project
 * [Troubleshooting](https://github.com/gary-rowe/hid4java/wiki/Troubleshooting) - A comprehensive troubleshooting guide
+* [Learning USB](https://github.com/gary-rowe/hid4java/wiki/Learning-USB) - Various useful resources for learning USB
 * [Cross-compilation](https://github.com/gary-rowe/hid4java/wiki/How-to-set-up-cross-compilation-of-hidapi-using-Docker) - Details on the cross-compilation process for `hidapi`
