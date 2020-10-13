@@ -24,7 +24,7 @@ will be dedicating roughly an evening a week (probably a Wednesday in the GMT ti
 I'd really appreciate it if other developers with more experience of USB than myself can help out with pull requests or perhaps testing
 agains a range of devices on operating systems that I don't have easy access to. 
 
-#### Where next?
+## Where next?
 
 * [Build Guide](https://github.com/gary-rowe/hid4java/wiki/How-to-build-the-project) - if you're not familiar with Java or Maven
 * [FAQ](https://github.com/gary-rowe/hid4java/wiki/FAQ) - Frequently asked questions
