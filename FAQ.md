@@ -52,7 +52,7 @@ provided by @Chakib-Temal with some discussion in [issue #83](https://github.com
 
 The [usb4java](http://usb4java.org/) project, while superb, does not support HID devices on OS X and apparently there are no plans to introduce HID support anytime soon.
  
-You will find that trying to claim the USB device on OS X will fail with permissions problems. If you apply a workaround (such as adding a kernel extension) then it will still fall over just a little later in the process. The bottom line is that you *must* use hidapi to communicate with HID devices on OS X.
+You will find that trying to claim the USB device on OS X will fail with permissions problems. If you apply a workaround (such as adding a kernel extension) then it will still fall over just a little later in the process. The bottom line is that you *must* use the `hidapi` native library to communicate with HID devices on OS X.
 
 ## Do you deploy using Maven Central?
 
@@ -126,7 +126,7 @@ dependencies {
 
 ## Can I verify the Maven signature myself?
 
-Yes. All artifacts are signed using my [personal GPG key](http://pgp.mit.edu:11371/pks/lookup?op=get&search=0x2183BCD259A81D7B) with fingerprint `59A81D7B`. You will need to download the JAR and ASC files from Maven Central, then issue the following GPG command:
+Yes. All artifacts are signed using my [personal GPG key](https://keyserver.ubuntu.com/pks/lookup?search=0x2183BCD259A81D7B&fingerprint=on&op=index) with fingerprint `59A81D7B`. You will need to download the JAR and ASC files from Maven Central, then issue the following GPG command:
 ```
 gpg --verify hid4java-0.7.0.jar.asc hid4java-0.7.0.jar
 ```
