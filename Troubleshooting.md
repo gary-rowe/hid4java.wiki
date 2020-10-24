@@ -155,7 +155,7 @@ Since a userspace program is acting like a device driver it has obvious security
 
 Typically when creating your `.rules` file you will need the `vendorId` and `productId`. These can be found using `lsusb` and examining the output for `ID xxxx:yyyy`. `xxxx` maps to `vendorId`, `yyyy` maps to `productId`.
 
-See [this StackExchange answer on `udev`](https://unix.stackexchange.com/a/472067/19023) for more details on setting rules.
+See [this StackExchange answer on `udev`](https://unix.stackexchange.com/a/472067/19023) for more details on setting rules. You may also find [this introduction](https://www.thegeekdiary.com/beginners-guide-to-udev-in-linux/).
 
 **Mapping `/dev/hidraw` to `/dev/bus/usb/BBB/DDD`**
 
@@ -173,12 +173,12 @@ Out of the box Ubuntu classifies HID devices as belonging to root. You can overr
 ```
 sudo gedit /etc/udev/rules.d/99-myhid.rules
 ```
-Make the content of this file as below (using your own discovered hex values for `idProduct` and `idVendor` in lowercase with no `0x` prefix):
+Make the content of this file as below (using your own discovered hex values for `idVendor` and `idProduct` in lowercase with no `0x` prefix):
 ```
 # My HID device
 KERNEL=="hidraw*", ATTRS{idVendor}=="1234", ATTRS{idProduct}=="abcd",  MODE="0666", GROUP="plugdev", TAG+="uaccess", TAG+="udev-acl"
 ```
-(The TAG entries are there for compatibility with systemd)
+(The TAG entries are there for compatibility with systemd). You may find that you need to finalise `MODE` with `MODE:="0666"` as seen in [issue #106](https://github.com/gary-rowe/hid4java/issues/106) on Mint Linux (a Debian/Ubuntu variant).
 
 Save and exit from root, then unplug and replug your device. The rules should take effect immediately. 
 
