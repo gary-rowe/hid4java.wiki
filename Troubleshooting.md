@@ -135,7 +135,7 @@ Just detach and re-attach the device to clear it.
 
 Another explanation is that another process has grabbed the USB HID and has not released it. Check your task manager.
 
-Finally, it may be that another process has gained an exclusive lock on the library and it may require a reboot of Windows to ultimately clear it.
+Finally, it may be that another process has gained an exclusive lock on the `hidapi` native library (perhaps directly or via another JNA process) and it may require a reboot of Windows to ultimately clear it.
 
 ## I'm seeing spurious attach/detach events occurring on Windows
 
