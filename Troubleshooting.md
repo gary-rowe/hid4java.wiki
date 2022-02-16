@@ -10,6 +10,7 @@
   * [The hidapi library loads but takes a long time](#the-hidapi-library-loads-but-takes-a-long-time)
   * [I'm seeing spurious attach/detach events occurring on Windows](#im-seeing-spurious-attachdetach-events-occurring-on-windows)
   * [I get a "The parameter is incorrect" when writing](#i-get-a-the-parameter-is-incorrect-when-writing)
+  * [The mouse pointer freezes every so often](#the-mouse-pointer-freezes-every-so-often)
 * [Linux](#linux)
   * [How USB devices are mapped in Linux](#how-usb-devices-are-mapped-in-linux)
   * [My device doesn't work on Linux](#my-device-doesnt-work-on-linux)
@@ -144,6 +145,12 @@ This was a device enumeration bug in early versions of `hid4java`. Use version 0
 ## I get a "The parameter is incorrect" when writing
 
 If you're seeing this then you should update `hid4java` to the latest version.
+
+## The mouse pointer freezes every so often
+
+This is a known issue with some mouse devices (e.g. Scorpion Marvo series) on Windows 10. The calling `hidServices.scan()` method freezes the mouse pointer and there is currently no workaround (all scan modes give the same result). Standard USB mice do not have this issue.
+
+Thanks to Brezgil for this catch.
 
 # Linux
 
