@@ -1,5 +1,28 @@
 # Introduction
 
+## Prerequisites
+
+If you are building a development environment from scratch you will need the following packages installed (OSX Homebrew commands provided but Windows/Linux equivalents can be found easily enough):
+
+```shell
+# Install XCode support for OSX
+xcode-select --install
+
+# Install GCC support
+brew install gcc automake autoconf
+
+# Configure and compile hidapi DLLs/dylibs/libraries etc
+cd hidapi
+./configure
+make clean
+
+# If aclocal.m4 gives trouble on OSX AMD run
+autoreconf -f -i
+
+```
+
+## Dockcross background
+
 The `hidapi` libraries can be compiled using the popular [dockcross](https://github.com/dockcross/dockcross) project. 
 
 Essentially you use Docker containers that represent the build environment you are targeting (e.g. Windows x86) and can then perform the build there. The resulting library can then be added under a suitably named sub-directory.
