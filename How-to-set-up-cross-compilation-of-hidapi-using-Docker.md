@@ -15,10 +15,14 @@ brew install gcc automake autoconf
 cd hidapi
 ./configure
 make clean
+make
 
 # If aclocal.m4 gives trouble on OSX AMD run
 autoreconf -f -i
 
+# Verify that your platform contains a new library
+# Example output on macOS could be 'Mach-O 64-bit dynamically linked shared library arm64'
+file -b mac/.libs/libhidapi.0.dylib
 ```
 
 ## Dockcross background
