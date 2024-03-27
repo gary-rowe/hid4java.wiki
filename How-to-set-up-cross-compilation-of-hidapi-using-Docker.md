@@ -89,7 +89,8 @@ You can provide some command line parameters to streamline the process:
 * `windows` - build all Windows variants
 * `linux` - build all Linux variants
 * `osx` - build all OS X variants
-* `darwin` - OS X 64-bit
+* `darwin-x86-64` - OS X 64-bit
+* `darwin-aarch64` - OS X ARM64
 * `linux-aarch64` - Linux ARMv8 64-bit only
 * `linux-amd64` - Linux AMD 64-bit only
 * `linux-arm` - Linux ARMv7 hard float 32-bit only
@@ -98,4 +99,5 @@ You can provide some command line parameters to streamline the process:
 * `linux-x86` - Linux x86 32-bit only
 * `win32-x86` - Windows 32-bit only
 * `win32-x86-64` - Windows 64-bit only
+* `win32-aarch64` - Windows 64-bit ARM64
 ```
