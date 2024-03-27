@@ -94,7 +94,6 @@ You can provide some command line parameters to streamline the process:
 * `linux-aarch64` - Linux ARMv8 64-bit only
 * `linux-amd64` - Linux AMD 64-bit only
 * `linux-arm` - Linux ARMv7 hard float 32-bit only
-* `linux-armel` - Linux ARMv6 EABI 32-bit only
 * `linux-x86-64` - Linux x86 64-bit only
 * `linux-x86` - Linux x86 32-bit only
 * `win32-x86` - Windows 32-bit only
