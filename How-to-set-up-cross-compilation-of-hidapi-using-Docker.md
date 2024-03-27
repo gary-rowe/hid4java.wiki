@@ -32,9 +32,7 @@ Essentially you use Docker containers that represent the build environment you a
 The typical process for cross-compiling a shared Windows x86 target (DLL) on OS X is shown below. It assumes that you have Docker running but have not installed `hidapi` or `dockcross`.
 
 ```bash
-# Start your Docker environment
-docker-machine start default
-eval "$(docker-machine env default)"
+# Start your Docker environment (Docker Desktop works best on macOS)
 
 # Swap to your general working directory
 cd workspaces/docker
@@ -71,13 +69,13 @@ Some of the older versions of the `hidapi` native libraries were removed in vers
 
 The `build-hidapi.sh` script will enable you to cross-compile the various `hidapi` libraries locally. Dockcross does the heavy lifting to create compilation environments for other platforms.
 
-It's not intended for general use so comes with hard-coded directory paths and currently only works on an OS X native build machine. With a bit of tweaking, variants for Linux and Windows could be created so if you find yourself doing this, please raise an issue and submit your contribution so others may benefit.
+It's not intended for general use so comes with hard-coded directory paths and currently only works on an macOS native build machine. With a bit of tweaking, variants for Linux and Windows could be created so if you find yourself doing this, please raise an issue and submit your contribution so others may benefit.
 
-It expects a workspace directory layout as follows:
+It expects a workspace directory layout as follows (although this can be configured within the script):
 
 ```
 + ~/Workspaces
-  + /Docker/dockcross - where Dockcross has been cloned
+  + /Docker/dockcross - where dockcross/dockcross has been cloned
   + /Cpp/hidapi - where libusb/hidapi has been cloned
   + /Java/Personal/hid4java - where gary-rowe/hid4java has been cloned
 + 
@@ -85,12 +83,13 @@ It expects a workspace directory layout as follows:
 
 You can provide some command line parameters to streamline the process:
 
+* `update` - update `dockcross` and `hidapi` then build all Docker containers and shortcuts
 * `all` - build all variants
 * `windows` - build all Windows variants
 * `linux` - build all Linux variants
-* `osx` - build all OS X variants
-* `darwin-x86-64` - OS X 64-bit
-* `darwin-aarch64` - OS X ARM64
+* `darwin` - build all macOS variants
+* `darwin-x86-64` - macOS 64-bit
+* `darwin-aarch64` - macOS ARM64
 * `linux-aarch64` - Linux ARMv8 64-bit only
 * `linux-amd64` - Linux AMD 64-bit only
 * `linux-arm` - Linux ARMv7 hard float 32-bit only
@@ -99,4 +98,16 @@ You can provide some command line parameters to streamline the process:
 * `win32-x86` - Windows 32-bit only
 * `win32-x86-64` - Windows 64-bit only
 * `win32-aarch64` - Windows 64-bit ARM64
+
+Assuming you've done an initial checkout of `dockcross` and `hidapi` you should be able to work entirely from the `hid4java` project workspace as follows:
+
+```shell
+# Perform a one-off update to catch up
+build-hidapi.sh update
+
+# Perform a full update of all hidapi libraries (identifying problem builds)
+build-hidapi.sh all
+
+# Focus on adding a Windows 64-bit ARM64 version of hidapi to hid4java (if it's giving trouble)
+build-hidapi.sh win32-aarch64
 ```
