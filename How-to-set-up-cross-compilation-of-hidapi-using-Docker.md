@@ -65,7 +65,7 @@ mv libhidapi-0.dll ~/src/hid4java/src/main/resources/win32-x86/hidapi.dll
 
 Some of the older versions of the `hidapi` native libraries were removed in version `0.6.0`, so if you have a particular requirement and can demonstrate a good case to include it in the standard build, please raise an issue to get it looked at.
 
-## Using the `build-hidapi.sh` script
+## Using the `build-hidapi.sh` script (recommended)
 
 The `build-hidapi.sh` script will enable you to cross-compile the various `hidapi` libraries locally. Dockcross does the heavy lifting to create compilation environments for other platforms.
 
@@ -83,7 +83,7 @@ It expects a workspace directory layout as follows (although this can be configu
 
 You can provide some command line parameters to streamline the process:
 
-* `update` - update `dockcross` and `hidapi` then build all Docker containers and shortcuts
+* `update` - update `dockcross` and `hidapi` then build all Docker containers and shortcuts (no `hidapi` builds)
 * `all` - build all variants
 * `windows` - build all Windows variants
 * `linux` - build all Linux variants
@@ -102,6 +102,8 @@ You can provide some command line parameters to streamline the process:
 Assuming you've done an initial checkout of `dockcross` and `hidapi` you should be able to work entirely from the `hid4java` project workspace as follows:
 
 ```shell
+# Start your Docker environment (Docker Desktop works best on macOS)
+
 # Perform a one-off update to catch up
 build-hidapi.sh update
 
