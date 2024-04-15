@@ -18,7 +18,7 @@
 
 ## Which JVM do you support?
 
-The current source and target code levels are for Java 7 and above.
+The current source and target code levels are for Java 8 and above.
 
 Historically this choice was first made when the library was originally written in 2014. At that time Java 7 was the latest and greatest. However [issue #11](https://github.com/gary-rowe/hid4java/issues/11) requested backporting to Java 6 to allow compatibility with older environments. This involved rewinding the JNA library to an earlier version which worked up until 2020 when I was able to revisit the project and perform various updates to fix bugs. This forced the migration from Java 6 (which had [long since been EOL](https://www.oracle.com/java/technologies/java-se-support-roadmap.html) by Oracle).
 
@@ -30,15 +30,18 @@ If you have a native version of `hidapi` for your platform then you'll be able t
 
 Here is the current list of platform names with compiled binaries:
 
-* `darwin` - OS X 64-bit
-* `linux-aarch64` - Linux ARMv8 64-bit
-* `linux-amd64` - Linux AMD 64-bit
-* `linux-arm` - Linux ARMv7 hard float 32-bit
-* `linux-armel` - Linux ARMv6 EABI 32-bit
-* `linux-x86` - Linux x86 32-bit
-* `linux-x86-64` - Linux x86 64-bit
-* `win32-x86` - Windows 32-bit
-* `win32-x86-64` - Windows 64-bit
+* `darwin-x86-64` - macOS 64-bit
+* `darwin-aarch64` - macOS ARM64
+* `linux-aarch64` - Linux ARMv8 64-bit only
+* `linux-amd64` - Linux AMD 64-bit only
+* `linux-arm` - Linux ARMv7 hard float 32-bit only
+* `linux-armel` - Linux ARMv5 soft float 32-bit
+* `linux-riscv64` - Linux RISC-V 64-bit
+* `linux-x86-64` - Linux x86 64-bit only
+* `linux-x86` - Linux x86 32-bit only
+* `win32-x86` - Windows 32-bit only
+* `win32-x86-64` - Windows 64-bit only
+* `win32-aarch64` - Windows 64-bit ARM64
 
 ## What about Android?
 
@@ -50,9 +53,9 @@ provided by @Chakib-Temal with some discussion in [issue #83](https://github.com
 
 ## Why not just use usb4java?
 
-The [usb4java](http://usb4java.org/) project, while superb, does not support HID devices on OS X and apparently there are no plans to introduce HID support anytime soon.
+The [usb4java](http://usb4java.org/) project, while superb, does not support HID devices on macOS and apparently there are no plans to introduce HID support anytime soon.
  
-You will find that trying to claim the USB device on OS X will fail with permissions problems. If you apply a workaround (such as adding a kernel extension) then it will still fall over just a little later in the process. The bottom line is that you *must* use the `hidapi` native library to communicate with HID devices on OS X.
+You will find that trying to claim the USB device on macOS will fail with permissions problems. If you apply a workaround (such as adding a kernel extension) then it will still fall over just a little later in the process. The bottom line is that you *must* use the `hidapi` native library to communicate with HID devices on macOS.
 
 ## Do you deploy using Maven Central?
 
@@ -65,7 +68,7 @@ Yes. A typical entry in a downstream POM would be:
   <dependency>
     <groupId>org.hid4java</groupId>
     <artifactId>hid4java</artifactId>
-    <version>0.7.0</version>
+    <version>0.8.0</version>
   </dependency>
 
 </dependencies>
@@ -128,7 +131,7 @@ dependencies {
 
 Yes. All artifacts are signed using my [personal GPG key](https://keyserver.ubuntu.com/pks/lookup?search=0x2183BCD259A81D7B&fingerprint=on&op=index) with fingerprint `59A81D7B`. You will need to download the JAR and ASC files from Maven Central, then issue the following GPG command:
 ```
-gpg --verify hid4java-0.7.0.jar.asc hid4java-0.7.0.jar
+gpg --verify hid4java-0.8.0.jar.asc hid4java-0.8.0.jar
 ```
 You may need to import my public key beforehand.
 
